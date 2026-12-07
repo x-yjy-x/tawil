@@ -1,0 +1,83 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>طويل العمر - كورة</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f1ea;--fg:#1c1b19;--cd:#fff;--mu:#777}
+@media(prefers-color-scheme:dark){:root{--bg:#15171a;--fg:#f1efe9;--cd:#23262b;--mu:#9a9a9a}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,Tahoma,sans-serif;text-align:center}
+#app{max-width:480px;margin:0 auto;padding:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+h1{margin:8px 0}.mu{color:var(--mu);font-size:14px}.q{font-size:22px;font-weight:700;margin:10px 0}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:13px;width:100%;margin:5px 0;background:var(--cd);color:var(--fg);box-shadow:0 1px 3px #0003}
+button.p{background:#0b7a4b;color:#fff}button.ok{background:#0b7a4b;color:#fff}button.no{background:#c0392b;color:#fff}
+.bar{height:8px;background:var(--cd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#0b7a4b}
+.bz{display:flex;gap:6px;margin-top:10px}.bz button{color:#fff;padding:22px 4px;font-size:15px}.bz button:disabled{opacity:.3}
+.row{display:flex;justify-content:space-between;padding:8px;background:var(--cd);border-radius:10px;margin:5px 0}
+textarea{width:100%;box-sizing:border-box;height:70px;border-radius:10px;border:1px solid var(--mu);background:var(--cd);color:var(--fg);font-size:12px;direction:ltr}input{font:inherit;text-align:center;width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--mu);background:var(--cd);color:var(--fg);margin:6px 0}.cd{background:var(--cd);border-radius:14px;padding:12px;margin:10px 0}
+.code{font-size:44px;font-weight:800;letter-spacing:6px;direction:ltr}</style></head><body><div id="app"></div>
+<script>
+const CATS=["🧠 معلومات عامة","🏛️ عواصم","🚩 أعلام"];
+const Q=[["ما أقرب كوكب للشمس؟",["عطارد","الزهرة","المريخ","الأرض"],0,0],["ما أكبر عضو في جسم الإنسان؟",["الكبد","الجلد","الرئة","القلب"],1,0],["كم عدد كواكب المجموعة الشمسية؟",["7","8","9","10"],1,0],["ما أصغر قارة في العالم؟",["أوروبا","أستراليا","أنتاركتيكا","أمريكا الجنوبية"],1,0],["ما أطول حيوان في العالم؟",["الفيل","الزرافة","النعامة","الجمل"],1,0],["ما اللغة الرسمية في البرازيل؟",["الإسبانية","البرتغالية","الإنجليزية","الفرنسية"],1,0],["ما عملة الإمارات؟",["الدينار","الدرهم","الريال","الجنيه"],1,0],["كم لاعباً في فريق كرة السلة داخل الملعب؟",["5","6","7","11"],0,0],["ما أكبر جزيرة في العالم؟",["غرينلاند","مدغشقر","بورنيو","كوبا"],0,0],["ما الجهاز الذي يقيس الزلازل؟",["الباروميتر","السيزموغراف","الترمومتر","الأميتر"],1,0],["ما أقرب نجم إلى الأرض؟",["الشمس","سيريوس","ألفا قنطوري","النجم القطبي"],0,0],["كم عدد أسنان الإنسان البالغ؟",["28","30","32","36"],2,0],["ما الرمز الكيميائي للأكسجين؟",["Au","O","Ag","Os"],1,0],["عاصمة العراق؟",["بغداد","البصرة","الموصل","أربيل"],0,1],["عاصمة الأردن؟",["إربد","عمّان","الزرقاء","العقبة"],1,1],["عاصمة لبنان؟",["طرابلس","بيروت","صيدا","زحلة"],1,1],["عاصمة سوريا؟",["حلب","دمشق","حمص","اللاذقية"],1,1],["عاصمة الإمارات؟",["دبي","أبوظبي","الشارقة","العين"],1,1],["عاصمة البحرين؟",["المنامة","المحرق","الرفاع","سترة"],0,1],["عاصمة إيطاليا؟",["ميلانو","روما","نابولي","تورينو"],1,1],["عاصمة اليابان؟",["أوساكا","طوكيو","كيوتو","ناغويا"],1,1],["عاصمة الصين؟",["شنغهاي","بكين","هونغ كونغ","شنتشن"],1,1],["عاصمة المكسيك؟",["غوادالاخارا","مكسيكو سيتي","كانكون","مونتيري"],1,1],["عاصمة بولندا؟",["كراكوف","وارسو","غدانسك","لودز"],1,1],["عاصمة السويد؟",["غوتنبرغ","ستوكهولم","مالمو","أوبسالا"],1,1],["عاصمة كينيا؟",["مومباسا","نيروبي","كيسومو","ناكورو"],1,1],["عاصمة إيران؟",["أصفهان","طهران","شيراز","تبريز"],1,1],["🇬🇧 علم أي دولة؟",["بريطانيا","أستراليا","أيسلندا","أيرلندا"],0,2],["🇳🇱 علم أي دولة؟",["لوكسمبورغ","هولندا","روسيا","فرنسا"],1,2],["🇩🇰 علم أي دولة؟",["النرويج","الدنمارك","فنلندا","السويد"],1,2],["🇫🇮 علم أي دولة؟",["السويد","فنلندا","اليونان","إستونيا"],1,2],["🇬🇷 علم أي دولة؟",["اليونان","الأرجنتين","أوروغواي","إسرائيل"],0,2],["🇨🇳 علم أي دولة؟",["الصين","فيتنام","تركيا","المغرب"],0,2],["🇷🇺 علم أي دولة؟",["روسيا","سلوفينيا","صربيا","هولندا"],0,2],["🇱🇧 علم أي دولة؟",["لبنان","كندا","بيرو","النمسا"],0,2],["🇮🇶 علم أي دولة؟",["العراق","سوريا","مصر","اليمن"],0,2],["🇳🇬 علم أي دولة؟",["نيجيريا","النيجر","الهند","أيرلندا"],0,2],["🇰🇪 علم أي دولة؟",["كينيا","إثيوبيا","زيمبابوي","غانا"],0,2],["🇹🇭 علم أي دولة؟",["تايلاند","كوستاريكا","روسيا","فرنسا"],0,2],["🇫🇷 علم أي دولة؟",["فرنسا","هولندا","روسيا","لوكسمبورغ"],0,2],["🇧🇪 علم أي دولة؟",["ألمانيا","بلجيكا","رومانيا","تشاد"],1,2],["🇸🇦 علم أي دولة؟",["السعودية","باكستان","الجزائر","ليبيا"],0,2],["🇦🇪 علم أي دولة؟",["الكويت","الإمارات","الأردن","السودان"],1,2],["🇰🇼 علم أي دولة؟",["الإمارات","الكويت","العراق","فلسطين"],1,2],["🇶🇦 علم أي دولة؟",["البحرين","قطر","عُمان","الإمارات"],1,2],["🇯🇴 علم أي دولة؟",["الأردن","فلسطين","السودان","الإمارات"],0,2],["🇲🇽 علم أي دولة؟",["إيطاليا","المكسيك","إيران","المجر"],1,2],["🇿🇦 علم أي دولة؟",["جنوب أفريقيا","نيجيريا","كينيا","زيمبابوي"],0,2],["🇺🇸 علم أي دولة؟",["أمريكا","ليبيريا","ماليزيا","تشيلي"],0,2],["🇵🇹 علم أي دولة؟",["إسبانيا","البرتغال","بولندا","تركيا"],1,2],["🇸🇪 علم أي دولة؟",["النرويج","السويد","فنلندا","أوكرانيا"],1,2],["عاصمة ألمانيا؟",["ميونخ","برلين","هامبورغ","فرانكفورت"],1,1],["عاصمة كوريا الجنوبية؟",["بوسان","سيول","إنتشون","دايجون"],1,1],["عاصمة الهند؟",["مومباي","نيودلهي","كلكتا","بنغالور"],1,1],["عاصمة الجزائر؟",["وهران","الجزائر","قسنطينة","عنابة"],1,1],["عاصمة ليبيا؟",["بنغازي","طرابلس","سرت","مصراتة"],1,1],["عاصمة قطر؟",["الريان","الدوحة","الوكرة","الخور"],1,1],["عاصمة روسيا؟",["سانت بطرسبرغ","موسكو","كازان","سوتشي"],1,1],["عاصمة البرتغال؟",["بورتو","لشبونة","فارو","براغا"],1,1],["عاصمة هولندا؟",["روتردام","أمستردام","لاهاي","أوتريخت"],1,1],["عاصمة اليونان؟",["سالونيك","أثينا","باتراس","كريت"],1,1],["عاصمة السعودية؟",["جدة","الرياض","مكة","الدمام"],1,1],["عاصمة إسبانيا؟",["برشلونة","مدريد","إشبيلية","فالنسيا"],1,1],["كم عدد ألوان قوس قزح؟",["5","6","7","8"],2,0],["ما أكبر قارة في العالم؟",["أفريقيا","آسيا","أوروبا","أمريكا الشمالية"],1,0],["أي كوكب يلقّب بالكوكب الأحمر؟",["الزهرة","المريخ","عطارد","زحل"],1,0],["ما أكبر حيوان في العالم؟",["الفيل","الحوت الأزرق","القرش","الزرافة"],1,0],["كم عدد حروف اللغة العربية؟",["26","28","29","30"],1,0],["ما أسرع طائر في العالم؟",["النسر","الصقر الشاهين","النعامة","الحمام"],1,0],["ما أكبر دولة عربية مساحة؟",["السعودية","الجزائر","السودان","مصر"],1,0],["ما عملة اليابان؟",["اليوان","الين","الوون","البات"],1,0],["ما عملة بريطانيا؟",["اليورو","الجنيه الإسترليني","الدولار","الفرنك"],1,0],["ما أكبر دولة عربية سكاناً؟",["السعودية","مصر","الجزائر","السودان"],1,0],["ما الغاز الأكثر وجوداً في الهواء؟",["الأكسجين","النيتروجين","ثاني أكسيد الكربون","الهيدروجين"],1,0],["كم عدد عظام جسم الإنسان البالغ؟",["196","206","216","256"],1,0],["ما أكبر محيط في العالم؟",["الأطلسي","الهندي","الهادئ","المتجمد"],2,0],["عاصمة أستراليا؟",["سيدني","كانبيرا","ملبورن","بيرث"],1,1],["عاصمة كندا؟",["تورنتو","فانكوفر","أوتاوا","مونتريال"],2,1],["عاصمة تركيا؟",["إسطنبول","أنقرة","إزمير","بورصة"],1,1],["عاصمة المغرب؟",["الدار البيضاء","مراكش","الرباط","فاس"],2,1],["عاصمة البرازيل؟",["برازيليا","ريو دي جانيرو","ساو باولو","سلفادور"],0,1],["🇯🇵 علم أي دولة؟",["كوريا","اليابان","الصين","تايلاند"],1,2],["🇧🇷 علم أي دولة؟",["الأرجنتين","البرازيل","كولومبيا","البرتغال"],1,2],["🇨🇦 علم أي دولة؟",["كندا","النمسا","بيرو","لبنان"],0,2],["🇮🇹 علم أي دولة؟",["إيطاليا","أيرلندا","المكسيك","المجر"],0,2],["🇳🇴 علم أي دولة؟",["السويد","الدنمارك","النرويج","فنلندا"],2,2],["أكبر كوكب في المجموعة الشمسية؟",["زحل","المشتري","نبتون","الأرض"],1,0],["كم عدد قارات العالم؟",["5","6","7","8"],2,0],["أطول نهر في إفريقيا؟",["النيل","الكونغو","النيجر","الزمبيزي"],0,0],["أصغر دولة في العالم؟",["موناكو","الفاتيكان","مالطا","ليختنشتاين"],1,0],["عاصمة سويسرا؟",["زيورخ","جنيف","برن","لوزان"],2,1],["عاصمة نيوزيلندا؟",["أوكلاند","ويلينغتون","كرايستشيرش","هاملتون"],1,1],["عاصمة الأرجنتين؟",["بوينس آيرس","قرطبة","روساريو","مندوزا"],0,1],["عاصمة باكستان؟",["كراتشي","لاهور","إسلام آباد","بيشاور"],2,1],["عاصمة نيجيريا؟",["لاغوس","أبوجا","كانو","إبادان"],1,1],["عاصمة فيتنام؟",["هانوي","هو تشي منه","دا نانغ","هوي"],0,1],["عاصمة كازاخستان؟",["ألماتي","أستانا","شيمكنت","قراغندا"],1,1],["عاصمة السودان؟",["أم درمان","الخرطوم","بورتسودان","كسلا"],1,1],["عاصمة سلطنة عمان؟",["مسقط","صلالة","صحار","نزوى"],0,1],["عاصمة تونس؟",["صفاقس","سوسة","تونس","القيروان"],2,1],["🇪🇬 علم أي دولة؟",["مصر","اليمن","العراق","سوريا"],0,2],["🇰🇷 علم أي دولة؟",["اليابان","كوريا الجنوبية","الصين","فيتنام"],1,2],["🇹🇷 علم أي دولة؟",["تونس","تركيا","الجزائر","باكستان"],1,2],["🇦🇷 علم أي دولة؟",["أوروغواي","الأرجنتين","هندوراس","فنلندا"],1,2],["🇨🇭 علم أي دولة؟",["سويسرا","الدنمارك","بولندا","إنجلترا"],0,2],["🇲🇦 علم أي دولة؟",["الأردن","المغرب","فلسطين","السودان"],1,2],["🇪🇸 علم أي دولة؟",["إسبانيا","البرتغال","إيطاليا","المكسيك"],0,2],["🇩🇪 علم أي دولة؟",["بلجيكا","ألمانيا","هولندا","النمسا"],1,2],["🇮🇳 علم أي دولة؟",["الهند","بنغلاديش","سريلانكا","نيبال"],0,2],["🇦🇺 علم أي دولة؟",["نيوزيلندا","أستراليا","بريطانيا","فيجي"],1,2],["أكبر دولة في العالم مساحة؟",["كندا","روسيا","الصين","أمريكا"],1,0],["أعلى جبل في العالم؟",["إيفرست","كي 2","كليمنجارو","مونبلان"],0,0],["أسرع حيوان بري؟",["الأسد","الفهد","الحصان","الغزال"],1,0],["كم يوماً في السنة الكبيسة؟",["364","365","366","367"],2,0],["ما الرمز الكيميائي للذهب؟",["Ag","Au","Fe","Gd"],1,0],["من مخترع المصباح الكهربائي؟",["تسلا","إديسون","بيل","فورد"],1,0],["أكبر صحراء حارة في العالم؟",["الربع الخالي","الصحراء الكبرى","غوبي","كالاهاري"],1,0],["أي لغة أكثر تحدثاً كلغة أم؟",["الإنجليزية","الإسبانية","الصينية","العربية"],2,0],["ما أطول برج في العالم؟",["برج خليفة","برج شنغهاي","برج الساعة","تايبيه 101"],0,0],["كم عدد أضلاع المسدس؟",["5","6","7","8"],1,0],["كم عدد سور القرآن الكريم؟",["110","114","120","100"],1,0]];
+const N=12,T=15000,TP="tawilalumr/",CH="ABCDEFGHJKMNPQRSTUVWXYZ23456789",BR=["wss://broker.hivemq.com:8884/mqtt","wss://broker.emqx.io:8084/mqtt"];
+function pickQs(){let u=[];try{u=JSON.parse(localStorage.getItem("tw_used6")||"[]")}catch(e){}
+ const out=[];[0,1,2].forEach(c=>{const all=Q.map((q,i)=>i).filter(i=>Q[i][3]===c);let a=all.filter(i=>!u.includes(i));
+  if(a.length<4){u=u.filter(i=>!all.includes(i));a=all}
+  const r=a.sort(()=>Math.random()-.5).slice(0,4);out.push(...r);u.push(...r)});
+ try{localStorage.setItem("tw_used6",JSON.stringify(u))}catch(e){}return out.sort(()=>Math.random()-.5)}
+let role=null,myName="",myId=Math.random().toString(36).slice(2,8),room="",cl=null,roster=[],S=null,seenAt=0,seenKey="",myAns=null,qs=[],qi=0,ans={},sc=[],tm,raf,status="",jt,roomIn="";
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function load(u,i){const e=document.createElement("script");e.src=u[i];e.onload=draw;e.onerror=()=>{if(i+1<u.length)load(u,i+1);else{status="تعذر تحميل مكتبة الاتصال، تأكد من الإنترنت";draw()}};document.head.appendChild(e)}
+function connect(ready){
+ if(typeof mqtt==="undefined"){status="مكتبة الاتصال ما حُمّلت، حدّث الصفحة";draw();return}
+ let bi=0;const go=()=>{status="جاري الاتصال…";draw();let ok=false;
+  const c=mqtt.connect(BR[bi],{clientId:"tw"+myId+Math.random().toString(16).slice(2,6),reconnectPeriod:2000,connectTimeout:8000});
+  c.on("connect",()=>{if(ok)return;ok=true;cl=c;status="";ready()});
+  c.on("message",(t,m)=>{let d;try{d=JSON.parse(m.toString())}catch(e){return}onMsg(t,d)});
+  c.on("error",()=>{});
+  setTimeout(()=>{if(ok)return;c.end(true);if(bi<BR.length-1){bi++;go()}else{status="تعذر الاتصال بالسيرفر، جرّب شبكة ثانية";draw()}},9000)};go()}
+function pub(t,o,r){cl&&cl.publish(TP+room+t,JSON.stringify(o),{retain:!!r})}
+/* host */
+function hostRoom(){room="";for(let i=0;i<5;i++)room+=CH[Math.floor(Math.random()*CH.length)];
+ roster=[{id:myId,name:myName}];sc=[0];S={ph:"lobby",ids:[myId],names:[myName],sc:[0]};connect(()=>{cl.subscribe(TP+room+"/g");bcast()})}
+function bcast(){S.ids=roster.map(r=>r.id);S.names=roster.map(r=>r.name);S.sc=sc;pub("/h",S,true);draw()}
+function onMsg(t,d){
+ if(role==="host"&&t.endsWith("/g")){
+  if(d.t==="join"&&S.ph==="lobby"&&!roster.some(r=>r.id===d.id)&&roster.length<5){roster.push({id:d.id,name:String(d.name||"لاعب").slice(0,14)});sc.push(0);bcast()}
+  if(d.t==="a"&&S.ph==="q"){const i=roster.findIndex(r=>r.id===d.id);if(i>-1&&ans[i]===undefined)rec(i,d.k,d.el)}
+ }else if(role==="guest"&&t.endsWith("/h")){S=d;draw()}}
+function hostStart(){sc=roster.map(()=>0);qs=pickQs();qi=0;ask()}
+function ask(){ans={};S={ph:"q",qi,q:qs[qi],n:N,answered:[]};bcast();clearTimeout(tm);tm=setTimeout(reveal,T+1500)}
+function rec(i,k,el){const pts=k===Q[S.q][2]?100+Math.round(900*Math.max(0,1-el/T)):0;ans[i]=[k,pts];sc[i]+=pts;
+ S.answered=roster.map((_,j)=>ans[j]!==undefined);bcast();if(S.answered.every(x=>x))reveal()}
+function reveal(){clearTimeout(tm);if(S.ph!=="q")return;S={ph:"rev",qi,q:qs[qi],n:N,ans:roster.map((_,i)=>ans[i]||[-1,0])};bcast();
+ tm=setTimeout(()=>{if(qi+1<N){qi++;ask()}else{S={ph:"end",n:N};bcast()}},4500)}
+/* guest */
+function sendJoin(){pub("/g",{t:"join",id:myId,name:myName})}
+function guestJoin(){room=roomIn.trim().toUpperCase();if(room.length<4)return;
+ connect(()=>{cl.subscribe(TP+room+"/h");sendJoin();jt=setInterval(()=>{if(S&&S.ids&&S.ids.includes(myId))clearInterval(jt);else sendJoin()},2000)})}
+function myIdx(){return role==="host"?0:(S&&S.ids?S.ids.indexOf(myId):-1)}
+function answer(k){if(myAns!==null||!S||S.ph!=="q")return;myAns=k;const el=Date.now()-seenAt;
+ if(role==="host")rec(0,k,el);else pub("/g",{t:"a",id:myId,k,el});draw()}
+/* ui */
+function board(me){return S.sc.map((v,i)=>i).sort((a,b)=>S.sc[b]-S.sc[a]).map((i,r)=>{const g=S.ans&&S.ans[i]?S.ans[i][1]:0;
+ return `<div class="row"><span>${["🥇","🥈","🥉"][r]||r+1} ${esc(S.names[i])}${i===me?" (أنت)":""}</span><b>${S.sc[i]}${g?` <span class="mu">+${g}</span>`:""}</b></div>`}).join("")}
+function bar(){cancelAnimationFrame(raf);const f=()=>{const b=$("bar");if(!b||!S||S.ph!=="q")return;b.style.width=Math.max(0,100-(Date.now()-seenAt)/T*100)+"%";raf=requestAnimationFrame(f)};f()}
+function draw(){
+ const a=$("app"),st=status?'<p class="mu">'+esc(status)+"</p>":"";
+ if(role===null){a.innerHTML='<h1>طويل العمر 🎮</h1><p class="mu">أونلاين: المضيف يسوي غرفة والباقي يدخلون بكودها</p><input id="nm" placeholder="اسمك" maxlength="14" value="'+esc(myName)+'"><button class="p" id="h">أنا المضيف</button><button id="g">أدخل غرفة</button>'+st;
+  $("nm").oninput=e=>myName=e.target.value.trim();
+  $("h").onclick=()=>{myName=$("nm").value.trim()||"المضيف";role="host";hostRoom()};$("g").onclick=()=>{myName=$("nm").value.trim()||"لاعب";role="guest";draw()};return}
+ if(role==="guest"&&(!S||myIdx()<0)){
+  if(!cl){a.innerHTML='<h1>ادخل الغرفة</h1><input id="rc" placeholder="كود الغرفة" maxlength="5" value="'+esc(roomIn)+'" style="direction:ltr;text-transform:uppercase"><button class="p" id="jn">ادخل</button>'+st;
+   $("rc").oninput=e=>roomIn=e.target.value;$("jn").onclick=guestJoin}
+  else a.innerHTML='<h1>جاري الدخول…</h1><p class="mu">إذا طوّلت، تأكد من الكود وإن المضيف فاتح الغرفة</p>'+st;return}
+ if(S.ph==="lobby"){
+  a.innerHTML='<h1>غرفة اللعب</h1><div class="cd"><div class="mu">كود الغرفة</div><div class="code">'+esc(room)+'</div></div><div class="cd"><b>اللاعبين ('+S.names.length+'/5)</b>'+S.names.map(n=>"<div>"+esc(n)+"</div>").join("")+"</div>"+
+  (role==="host"?(S.names.length>1?'<button class="p" id="st">ابدأ اللعبة</button>':'<p class="mu">ننتظر لاعبين يدخلون بالكود…</p>'):'<p class="mu">ننتظر المضيف يبدأ…</p>')+st;
+  if($("st"))$("st").onclick=hostStart;return}
+ const me=myIdx(),k=S.ph+S.qi;if(k!==seenKey){seenKey=k;if(S.ph==="q"){seenAt=Date.now();myAns=null}}
+ if(S.ph==="end"){a.innerHTML='<h1>🏁 النتيجة النهائية</h1>'+board(me)+(role==="host"?'<button class="p" id="rp">لعبة جديدة</button>':"");if($("rp"))$("rp").onclick=hostStart;return}
+ const q=Q[S.q],rev=S.ph==="rev",my=rev?S.ans[me][0]:myAns,done=S.answered?S.answered.filter(x=>x).length:0;
+ a.innerHTML=`<div class="mu">${CATS[q[3]]} · ${S.qi+1}/${S.n}</div><div class="bar"><i id="bar" style="width:${rev?0:100}%"></i></div><div class="q">${q[0]}</div>`+
+ q[1].map((t,i)=>`<button data-k="${i}" class="${rev?(i===q[2]?"ok":(i===my?"no":"")):""}" ${rev||myAns!==null?"disabled":""} style="${rev||myAns!==null?"opacity:1":""}">${t}${!rev&&my===i?" ✓":""}</button>`).join("")+
+ (rev?board(me):`<p class="mu">جاوبوا: ${done}/${S.names.length}</p>`);
+ a.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>answer(+b.dataset.k));bar()}
+load(["https://cdn.jsdelivr.net/npm/mqtt@5.3.4/dist/mqtt.min.js","https://unpkg.com/mqtt@5.3.4/dist/mqtt.min.js"],0);draw();
+</script></body></html>
